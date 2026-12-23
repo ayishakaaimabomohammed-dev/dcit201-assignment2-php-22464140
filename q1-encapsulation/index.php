@@ -40,3 +40,25 @@ echo "Bad course code: " . ($student->addScore("dcit201", 70) ? "added" : "rejec
 echo "DCIT 201 score: " . $student->getScore("DCIT 201") . PHP_EOL;
 echo "Number of courses: " . $student->getCourseCount() . PHP_EOL;
 echo "Average: " . $student->getAverage() . PHP_EOL;
+
+// grades
+echo PHP_EOL . "DCIT 201 grade: " . $student->getGrade("DCIT 201") . PHP_EOL;
+echo "MATH 220 grade: " . $student->getGrade("MATH 220") . PHP_EOL;
+echo "CBAS 210 grade: " . $student->getGrade("CBAS 210") . PHP_EOL;
+echo "STAT 111 grade: " . $student->getGrade("STAT 111") . PHP_EOL;
+
+// $scores is private, so this should fail
+try {
+    print_r($student->scores);
+} catch (Error $e) {
+    echo "Rejected: " . $e->getMessage() . PHP_EOL;
+}
+
+// $studentId is readonly, so this should fail
+try {
+    $student->studentId = "11111111";
+} catch (Error $e) {
+    echo "Rejected: " . $e->getMessage() . PHP_EOL;
+}
+
+echo "ID is still: " . $student->studentId . PHP_EOL;

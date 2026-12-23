@@ -37,4 +37,47 @@ class StudentRecord
     {
         return $this->name;
     }
+
+    public function addScore(string $courseCode, float $score): bool
+    {
+        // the code must look like DCIT 201
+        if (!preg_match('/^[A-Z]{4} [0-9]{3}\z/', $courseCode)) {
+            return false;
+        }
+
+        // the score must be from 0 to 100
+        if ($score < 0 || $score > 100) {
+            return false;
+        }
+
+        // the course must not be added already
+        if (isset($this->scores[$courseCode])) {
+            return false;
+        }
+
+        $this->scores[$courseCode] = $score;
+        return true;
+    }
+
+    public function getScore(string $courseCode): ?float
+    {
+        // gives null if the course has not been added
+        return $this->scores[$courseCode] ?? null;
+    }
+
+    public function getCourseCount(): int
+    {
+        return count($this->scores);
+    }
+
+    public function getAverage(): float
+    {
+        // avoid dividing by zero
+        if ($this->getCourseCount() === 0) {
+            return 0;
+        }
+
+        $total = array_sum($this->scores);
+        return round($total / $this->getCourseCount(), 2);
+    }
 }

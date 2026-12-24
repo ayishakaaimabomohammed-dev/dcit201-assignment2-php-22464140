@@ -21,4 +21,9 @@ class FoodItem extends Product
         // Y-m-d dates can be compared as text
         return $today > $this->expiryDate;
     }
+
+    public function getSummary(): string
+    {
+        return parent::getSummary() . ", Expires: " . $this->expiryDate;
+    }
 }

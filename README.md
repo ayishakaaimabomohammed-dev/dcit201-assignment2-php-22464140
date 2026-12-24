@@ -4,10 +4,8 @@
 
 **Student ID:** 22464140
 
-**Repository:** https://github.com/YOUR-USERNAME/dcit201-assignment2-php-22464140
+**Repository:** https://github.com/ayishakaaimabomohammed-dev/dcit201-assignment2-php-22464140
 
-
-## Questions
 
 ## Question 1: Encapsulation
 

@@ -9,7 +9,7 @@
 
 ## Questions
 
-1. ## Question 1: Encapsulation
+## Question 1: Encapsulation
 
 **How to run:**
 
@@ -51,7 +51,8 @@ ID is still: 22464140
 `private` controls who can use a property: only code inside the class. `readonly` controls changing it: it can be set once and never changed after that.
 
 `$studentId` is public so other code can read it, and readonly because a student's ID should never change. `$scores` is private because it has to change when courses are added, but only through `addScore()`, which checks each score first.
-2. ## Question 2: Inheritance
+
+## Question 2: Inheritance
 
 **How to run:**
 

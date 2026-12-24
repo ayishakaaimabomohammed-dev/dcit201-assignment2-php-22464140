@@ -120,4 +120,45 @@ Rejected: Phone number must be 10 digits starting with 0
 **How would you add a gift voucher?**
 
 I would create a new class, such as `GiftVoucher`, that implements `PaymentMethod` with its own `getName()` and `getFee()`. Then I would require the file and create the object in `index.php`. I would not need to change `checkout()`, the interface or the other payment classes.
-4. Abstraction (q4-abstraction)
+
+## Question 4: Abstraction
+
+**How to run:**
+
+```
+cd q4-abstraction
+php index.php
+```
+
+**Output:**
+
+```
+name,course,score
+Ama Mensah,DCIT 201,85
+Kofi Boateng,DCIT 201,72
+Esi Owusu,DCIT 201,64
+
+Records: 3. Generated on 2026-12-24
+
+# Lab Scores
+
+| name | course | score |
+| --- | --- | --- |
+| Ama Mensah | DCIT 201 | 85 |
+| Kofi Boateng | DCIT 201 | 72 |
+| Esi Owusu | DCIT 201 | 64 |
+
+Records: 3. Generated on 2026-12-24
+
+Saved: output/lab_scores.csv
+Saved: output/lab_scores.md
+Rejected: Cannot instantiate abstract class ReportExporter
+```
+
+**Why is `export()` final while `formatHeader()` and `formatRow()` are abstract?**
+
+`export()` is final because every report must follow the same steps: header, rows, then footer. A subclass should not change that order. `formatHeader()` and `formatRow()` are abstract because CSV and Markdown format them differently, so each subclass must write its own.
+
+**The interface, abstract class and trait**
+
+The interface `Exportable` says what an exporter must be able to do, with no code. The abstract class `ReportExporter` holds the shared code and leaves the formatting to its subclasses. The trait `Timestampable` is a small reusable method, `stamp()`, that could be added to any class, even one that is not an exporter.

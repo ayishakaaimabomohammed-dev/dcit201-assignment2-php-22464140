@@ -92,5 +92,32 @@ Stack trace:
 ```
 
 PHP gave this error because `getSku()` is marked `final` in `Product`. A final method cannot be overridden by any subclass, so the program stops before it runs.
-3. Polymorphism (q3-polymorphism)
+
+## Question 3: Polymorphism
+
+**How to run:**
+
+```
+cd q3-polymorphism
+php index.php
+```
+
+**Output:**
+
+```
+Amount: GHS 200.00 | Method: Mobile Money (MTN) | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending 1234 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+Total of all fees: GHS 10.50
+Rejected: Phone number must be 10 digits starting with 0
+```
+
+**How does `checkout()` give different results when its code never changes?**
+
+`checkout()` accepts any object that implements `PaymentMethod` and calls `getName()` and `getFee()` on it. Each class has its own version of these methods, so PHP runs the one belonging to the object that was passed in.
+
+**How would you add a gift voucher?**
+
+I would create a new class, such as `GiftVoucher`, that implements `PaymentMethod` with its own `getName()` and `getFee()`. Then I would require the file and create the object in `index.php`. I would not need to change `checkout()`, the interface or the other payment classes.
 4. Abstraction (q4-abstraction)

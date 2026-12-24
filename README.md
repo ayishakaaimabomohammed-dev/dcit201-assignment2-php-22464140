@@ -46,9 +46,11 @@ Rejected: Cannot modify readonly property StudentRecord::$studentId
 ID is still: 22464140
 ```
 
-**What problem could occur if `$scores` were public?**
+**What is the difference between `private` and `readonly`?**
 
-If `$scores` were public, any code could write to it directly and skip the checks in `addScore()`. Someone could store a score like 500 or a wrong course code, and then the grades and average would be wrong.
+`private` controls who can use a property: only code inside the class. `readonly` controls changing it: it can be set once and never changed after that.
+
+`$studentId` is public so other code can read it, and readonly because a student's ID should never change. `$scores` is private because it has to change when courses are added, but only through `addScore()`, which checks each score first.
 2. Inheritance (q2-inheritance)
 3. Polymorphism (q3-polymorphism)
 4. Abstraction (q4-abstraction)
